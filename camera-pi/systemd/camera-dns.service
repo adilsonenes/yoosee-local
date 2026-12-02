@@ -1,0 +1,13 @@
+[Unit]
+Description=DHCP/DNS for camera-pi (dnsmasq bound to uap0 only)
+BindsTo=camera-ap.service
+After=camera-ap.service
+
+[Service]
+ExecStartPre=/bin/sleep 3
+# Replace AA:BB:CC:DD:EE:FF with your camera's MAC to give it a fixed address.
+ExecStart=/usr/sbin/dnsmasq --keep-in-foreground --conf-file=/dev/null --interface=uap0 --bind-interfaces --except-interface=lo --dhcp-range=192.168.50.10,192.168.50.50,12h --dhcp-host=AA:BB:CC:DD:EE:FF,192.168.50.10 --dhcp-option=3,192.168.50.1 --dhcp-option=6,192.168.50.1 --no-resolv --server=192.168.0.1 --log-queries --log-dhcp --log-facility=/var/log/camera-pi-dns.log --dhcp-leasefile=/var/lib/misc/camera-pi.leases
+Restart=on-failure
+
+[Install]
+WantedBy=camera-ap.service

@@ -1,0 +1,12 @@
+[Unit]
+Description=Record camera-pi traffic (rotating pcap, 20 x 50 MB)
+BindsTo=camera-ap.service
+After=camera-ap.service
+
+[Service]
+ExecStartPre=/bin/sleep 4
+ExecStart=/usr/bin/tcpdump -i uap0 -n -U -s 0 -C 50 -W 20 -w /home/pi/camera-cap/cap.pcap -Z pi
+Restart=on-failure
+
+[Install]
+WantedBy=camera-ap.service

@@ -1,0 +1,5 @@
+*.pcap
+*.pcap[0-9]*
+*.pcapng
+*.local.*
+secrets*

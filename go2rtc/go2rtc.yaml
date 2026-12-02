@@ -1,0 +1,18 @@
+# go2rtc on a Raspberry Pi: local video from a Yoosee/Gwell camera.
+# Page: http://<pi>:1984   RTSP restream: rtsp://<pi>:8554/camera
+#
+# Notes:
+# - The camera only sends RTP over UDP. "-rtsp_transport tcp" fails with "Nonmatching transport".
+# - The NVR password must be letters and digits only (see docs/local-video.md).
+# - Raspberry Pi OS 11 ships ffmpeg 4.3; go2rtc refuses ffmpeg < 5 in "ffmpeg:" sources, so "exec:" is used.
+#   With ffmpeg >= 5 you can use instead:
+#   camera: ffmpeg:rtsp://admin:PASSWORD@CAMERA_IP:554/onvif1#input=rtsp/udp#video=copy#audio=aac
+
+api:
+  listen: ":1984"
+
+ffmpeg:
+  bin: "/usr/bin/ffmpeg"
+
+streams:
+  camera: 'exec:/usr/bin/ffmpeg -hide_banner -loglevel error -rtsp_transport udp -i rtsp://admin:PASSWORD@CAMERA_IP:554/onvif1 -c:v copy -c:a aac -f rtsp {output}'
